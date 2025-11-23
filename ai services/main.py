@@ -3,6 +3,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
 import logging
 import uvicorn
+from config import ALLOWED_ORIGINS
+
 
 from config import (
     API_TITLE,
@@ -37,20 +39,13 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-# Configure CORS
-ALLOWED_ORIGINS = [
-    "https://quantamental.vercel.app"
-]
-
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
-    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"],
+    allow_methods=["*"],
     allow_headers=["*"],
-    expose_headers=["*"]
 )
-
 
 app.include_router(router)
 
